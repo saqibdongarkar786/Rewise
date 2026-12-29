@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rewise — Developer Skill Analytics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family:
+                'Inter',
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                sans-serif;
+            background: #f8fafc;
+            color: #111827;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .landing {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .landing-header {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: 800;
+            color: #111827;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: #2563eb;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .demo-badge {
+            padding: 6px 14px;
+            border-radius: 9999px;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid #dbeafe;
+            text-decoration: none;
+        }
+
+        .hero {
+            width: min(1100px, 90%);
+            margin: auto;
+            padding: 60px 0;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(38px, 5.5vw, 60px);
+            line-height: 1.08;
+            letter-spacing: -1.5px;
+            color: #111827;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: #2563eb;
+        }
+
+        .hero-description {
+            margin: 20px 0 0;
+            max-width: 600px;
+            color: #4b5563;
+            font-size: 17px;
+            line-height: 1.65;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .feature {
+            padding: 18px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .feature strong {
+            display: block;
+            margin-bottom: 6px;
+            color: #111827;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .feature p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .profile-card {
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 20px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08);
+        }
+
+        .profile-card h2 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            color: #111827;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .profile-card > p {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-top: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #374151;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            color: #111827;
+            background: #ffffff;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input::placeholder {
+            color: #9ca3af;
+        }
+
+        .form-group input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .start-button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+
+        .start-button:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .demo-button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #374151;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .demo-button:hover {
+            background: #f9fafb;
+            border-color: #9ca3af;
+        }
+
+        .form-message {
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #dc2626;
+            min-height: 18px;
+            text-align: center;
+        }
+
+        .landing-footer {
+            margin-top: auto;
+            padding: 24px 20px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 13px;
+            border-top: 1px solid #e5e7eb;
+            background: #ffffff;
+        }
+
+        @media (max-width: 800px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 40px 0;
+                gap: 35px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .landing-header {
+                padding: 0 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="landing">
+
+    <header class="landing-header">
+        <a href="/" class="brand">
+            Re<span>wise</span>
+        </a>
+
+        <div class="header-actions">
+            <span class="demo-badge">
+                Developer Skill Analytics
+            </span>
+        </div>
+    </header>
+
+    <main class="hero">
+
+        <section>
+            <h1>
+                Understand your
+                <span>developer skills.</span>
+            </h1>
+
+            <p class="hero-description">
+                Rewise connects your LeetCode problem-solving
+                activity with your GitHub development activity
+                to identify skill gaps, retention decay, and
+                areas for revision.
+            </p>
+
+            <div class="features">
+                <div class="feature">
+                    <strong>🧠 Skill Mapping</strong>
+                    <p>
+                        Connect DSA concepts with practical
+                        software-development skills.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <strong>📊 Skill Gaps</strong>
+                    <p>
+                        Compare theoretical knowledge with
+                        practical evidence.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <strong>🔄 Retention</strong>
+                    <p>
+                        Estimate which concepts may need
+                        revision based on activity.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <strong>📄 Academic Report</strong>
+                    <p>
+                        Generate a structured PDF report
+                        from your analytics.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="profile-card">
+            <h2>
+                Start your analysis
+            </h2>
+
+            <p>
+                Enter your profile information to open
+                your Rewise developer dashboard.
+            </p>
+
+            <form id="profileForm">
+                <div class="form-group">
+                    <label for="name">
+                        Your Name
+                    </label>
+                    <input
+                        id="name"
+                        type="text"
+                        placeholder="Enter your name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="githubUsername">
+                        GitHub Username
+                    </label>
+                    <input
+                        id="githubUsername"
+                        type="text"
+                        placeholder="e.g. octocat"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="leetcodeUsername">
+                        LeetCode Username
+                    </label>
+                    <input
+                        id="leetcodeUsername"
+                        type="text"
+                        placeholder="e.g. leetcode_user"
+                    >
+                </div>
+
+                <button
+                    class="start-button"
+                    type="submit"
+                >
+                    Open Rewise Dashboard
+                </button>
+
+                <button
+                    class="demo-button"
+                    id="demoButton"
+                    type="button"
+                >
+                    Explore Demo Dashboard
+                </button>
+
+                <div
+                    class="form-message"
+                    id="formMessage"
+                ></div>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="landing-footer">
+        Rewise — Developer Skill Analytics Platform
+    </footer>
+
+</div>
+
+<script src="/js/index.js"></script>
+</body>
+
+</html>

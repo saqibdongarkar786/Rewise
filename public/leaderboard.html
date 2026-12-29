@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rewise | Global Developer Leaderboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <script src="js/leaderboard.js" defer></script>
+</head>
+
+<body>
+
+    <!-- =========================
+         APPLICATION HEADER
+    ========================== -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-logo">R</div>
+            <div>
+                <h1>Rewise</h1>
+                <span>Global Developer Leaderboard</span>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <a href="/dashboard.html" id="backToDashboardBtn" class="btn btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                ← Back to Dashboard
+            </a>
+        </div>
+    </header>
+
+    <!-- =========================
+         MAIN LEADERBOARD CONTAINER
+    ========================== -->
+    <main class="dashboard-container" style="max-width: 1050px; margin: 0 auto; padding: 2rem 1rem;">
+        
+        <!-- Header Banner -->
+        <section class="welcome-section" style="margin-bottom: 2rem;">
+            <div>
+                <p class="eyebrow">GLOBAL RANKINGS</p>
+                <h2>🏆 Top 50 Developers</h2>
+                <p class="welcome-text">
+                    Ranked by verified algorithmic mastery, real-world project commits, and memory retention.
+                </p>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <section id="leaderboardLoading" class="loading-state">
+            <div class="loader"></div>
+            <p>Fetching top developers...</p>
+        </section>
+
+        <!-- Error State -->
+        <section id="leaderboardError" class="error-state hidden">
+            <h2>Unable to load leaderboard</h2>
+            <p id="leaderboardErrorMessage">Something went wrong.</p>
+            <button id="leaderboardRetryBtn" class="btn btn-primary" type="button">Try Again</button>
+        </section>
+
+        <!-- Leaderboard Table Container -->
+        <section id="leaderboardContent" class="panel hidden" style="overflow-x: auto; padding: 0;">
+            <table class="leaderboard-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="border-bottom: 2px solid var(--rank-border); background: rgba(0,0,0,0.03);">
+                        <th style="padding: 1rem 1.25rem; font-weight: 700; width: 80px;">Rank</th>
+                        <th style="padding: 1rem 1.25rem; font-weight: 700;">Developer</th>
+                        <th style="padding: 1rem 1.25rem; font-weight: 700;">Profiles</th>
+                        <th style="padding: 1rem 1.25rem; font-weight: 700; text-align: center;">Tier</th>
+                        <th style="padding: 1rem 1.25rem; font-weight: 700; text-align: right;">Readiness Score</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboardRows">
+                    <!-- Dynamic rows inserted here -->
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+</body>
+</html>
